@@ -1,0 +1,30 @@
+[gd_scene format=4 uid="uid://be52jqk0656si"]
+
+[ext_resource type="Texture2D" uid="uid://b8w18jjqv8x7k" path="res://art/white_16x16.png" id="1_fukfb"]
+[ext_resource type="Script" uid="uid://dtuvk230ldn7u" path="res://moving_color.gd" id="1_kgd2l"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_kgd2l"]
+texture = ExtResource("1_fukfb")
+0:0/0 = 0
+0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+
+[sub_resource type="TileSet" id="TileSet_3q0es"]
+physics_layer_0/collision_layer = 1
+sources/0 = SubResource("TileSetAtlasSource_kgd2l")
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_dka0b"]
+size = Vector2(48, 48)
+
+[node name="moving_b_a" type="AnimatableBody2D" unique_id=798058797]
+script = ExtResource("1_kgd2l")
+color = "blue"
+
+[node name="blue" type="TileMapLayer" parent="." unique_id=664266512]
+self_modulate = Color(0.050569415, 0, 0.6670088, 1)
+tile_map_data = PackedByteArray("AAD/////AAAAAAAAAAD//wAAAAAAAAAAAAAAAP//AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEAAAAAAAAAAAABAP//AAAAAAAAAAABAAAAAAAAAAAAAAABAAEAAAAAAAAAAAD//wEAAAAAAAAAAAA=")
+tile_set = SubResource("TileSet_3q0es")
+collision_enabled = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1420660886]
+position = Vector2(8, 8)
+shape = SubResource("RectangleShape2D_dka0b")

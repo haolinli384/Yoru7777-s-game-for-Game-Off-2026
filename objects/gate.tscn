@@ -1,0 +1,38 @@
+[gd_scene format=3 uid="uid://dv5h5nybkkvgk"]
+
+[ext_resource type="Texture2D" uid="uid://b8w18jjqv8x7k" path="res://art/white_16x16.png" id="1_15vrf"]
+[ext_resource type="Script" uid="uid://dxh3qcewqi67v" path="res://gate.gd" id="1_ikl61"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_15vrf"]
+size = Vector2(22, 64)
+
+[node name="gate" type="StaticBody2D" unique_id=1490313187]
+z_index = -1
+script = ExtResource("1_ikl61")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1814080678]
+position = Vector2(2.842171e-14, 0)
+scale = Vector2(1.0000001, 1)
+shape = SubResource("RectangleShape2D_15vrf")
+
+[node name="White16x16" type="Sprite2D" parent="." unique_id=477023740]
+self_modulate = Color(0.26111263, 0.26111263, 0.2611126, 1)
+position = Vector2(-5.811453e-07, 5.64754e-06)
+scale = Vector2(1.375, 4.0000005)
+texture = ExtResource("1_15vrf")
+
+[node name="White16x17" type="Sprite2D" parent="." unique_id=618731946]
+modulate = Color(0.4178962, 0.4178962, 0.4178962, 1)
+position = Vector2(-4.038968e-28, 0)
+scale = Vector2(0.9375, 3.4843748)
+texture = ExtResource("1_15vrf")
+
+[node name="Label" type="Label" parent="." unique_id=466445915]
+texture_filter = 1
+offset_left = -19.0
+offset_top = -6.0
+offset_right = 21.0
+offset_bottom = 17.0
+theme_override_font_sizes/font_size = 9
+text = "1"
+horizontal_alignment = 1

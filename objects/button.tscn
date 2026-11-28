@@ -1,0 +1,41 @@
+[gd_scene format=3 uid="uid://j1fy575iur6w"]
+
+[ext_resource type="Script" uid="uid://ccr4rxcv3mbv3" path="res://button.gd" id="1_n4tde"]
+[ext_resource type="Texture2D" uid="uid://b8w18jjqv8x7k" path="res://art/white_16x16.png" id="1_r04n3"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_n4tde"]
+size = Vector2(19.798992, 19.091885)
+
+[node name="button" type="Area2D" unique_id=1444385308]
+script = ExtResource("1_n4tde")
+
+[node name="White16x16" type="Sprite2D" parent="." unique_id=2144134934]
+self_modulate = Color(0.3515629, 0.3515629, 0.35156283, 1)
+position = Vector2(-0.7064944, -0.2863934)
+rotation = 0.7853982
+scale = Vector2(1.239127, 1.231144)
+texture = ExtResource("1_r04n3")
+
+[node name="White16x17" type="Sprite2D" parent="." unique_id=1159349468]
+self_modulate = Color(0.22851083, 0.2285108, 0.22851086, 1)
+position = Vector2(-0.75000054, -0.25000018)
+scale = Vector2(0.90625, 0.84375)
+texture = ExtResource("1_r04n3")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1713528533]
+position = Vector2(-0.7500005, -0.25000057)
+rotation = 0.7853982
+scale = Vector2(0.9999999, 0.9999999)
+shape = SubResource("RectangleShape2D_n4tde")
+
+[node name="Label" type="Label" parent="." unique_id=1638253567]
+texture_filter = 1
+offset_left = -20.0
+offset_top = -6.0
+offset_right = 20.0
+offset_bottom = 11.0
+theme_override_font_sizes/font_size = 9
+text = "1"
+horizontal_alignment = 1
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

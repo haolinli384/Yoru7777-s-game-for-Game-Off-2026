@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://tiks8y6q7mjn"]
+
+[ext_resource type="Script" uid="uid://pqg7um7ievv5" path="res://objects/glasses.gd" id="1_4u78u"]
+[ext_resource type="Texture2D" uid="uid://ba23ks20004h1" path="res://art/glasses.png" id="1_h677i"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_4u78u"]
+size = Vector2(16, 6)
+
+[node name="glasses" type="Area2D" unique_id=1915731730]
+script = ExtResource("1_4u78u")
+
+[node name="Glasses" type="Sprite2D" parent="." unique_id=1149151491]
+texture = ExtResource("1_h677i")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2000077476]
+shape = SubResource("RectangleShape2D_4u78u")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

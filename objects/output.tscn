@@ -1,0 +1,50 @@
+[gd_scene format=3 uid="uid://c7cma1c4lfivr"]
+
+[ext_resource type="Texture2D" uid="uid://b8w18jjqv8x7k" path="res://art/white_16x16.png" id="1_s7rhi"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_rlq62"]
+size = Vector2(16, 16)
+
+[node name="output" type="Area2D" unique_id=817715727]
+
+[node name="White16x17" type="Sprite2D" parent="." unique_id=1929650680]
+self_modulate = Color(0.42941594, 0.42941603, 0.429416, 1)
+rotation = 1.5707964
+scale = Vector2(0.75000006, 1.3437499)
+texture = ExtResource("1_s7rhi")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1527533411]
+shape = SubResource("RectangleShape2D_rlq62")
+metadata/_edit_lock_ = true
+
+[node name="White16x16" type="Sprite2D" parent="." unique_id=50409571]
+self_modulate = Color(0.29954743, 0.29954746, 0.29954734, 1)
+texture = ExtResource("1_s7rhi")
+metadata/_edit_lock_ = true
+
+[node name="middle" type="Sprite2D" parent="." unique_id=1532517999]
+self_modulate = Color(0.44097933, 0.44097927, 0.44097927, 1)
+rotation = 0.7853982
+scale = Vector2(0.6, 0.6)
+texture = ExtResource("1_s7rhi")
+metadata/_edit_lock_ = true
+
+[node name="Button" type="Button" parent="." unique_id=1989521381]
+self_modulate = Color(1, 1, 1, 0)
+offset_left = -8.0
+offset_top = -8.0
+offset_right = 8.0
+offset_bottom = 8.0
+metadata/_edit_lock_ = true
+
+[node name="Label" type="Label" parent="." unique_id=2052220719]
+offset_left = -8.0
+offset_top = -5.0
+offset_right = 8.0
+offset_bottom = 6.0
+theme_override_font_sizes/font_size = 9
+text = "0"
+horizontal_alignment = 1
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="pressed" from="Button" to="." method="_on_button_pressed"]

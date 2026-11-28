@@ -1,0 +1,28 @@
+[gd_scene format=3 uid="uid://pkuw3egmikf4"]
+
+[ext_resource type="Texture2D" uid="uid://d0qcuffygw54b" path="res://art/cursor.png" id="1_bmrlg"]
+[ext_resource type="Texture2D" uid="uid://b8w18jjqv8x7k" path="res://art/white_16x16.png" id="1_se0ls"]
+[ext_resource type="Script" uid="uid://bp2r3vjbv5dlq" path="res://objects/click.gd" id="1_wkb4u"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_se0ls"]
+size = Vector2(16.000002, 16.000002)
+
+[node name="click" type="Area2D" unique_id=1889303488]
+script = ExtResource("1_wkb4u")
+
+[node name="White16x16" type="Sprite2D" parent="." unique_id=2080866768]
+self_modulate = Color(0.29402778, 0.29402778, 0.29402772, 1)
+position = Vector2(0, -7.450581e-09)
+rotation = 0.7853982
+scale = Vector2(1.1615969, 1.1208469)
+texture = ExtResource("1_se0ls")
+
+[node name="Cursor" type="Sprite2D" parent="." unique_id=205030001]
+texture = ExtResource("1_bmrlg")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=408828603]
+position = Vector2(0, 1.0430813e-07)
+scale = Vector2(0.9999999, 0.9999999)
+shape = SubResource("RectangleShape2D_se0ls")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

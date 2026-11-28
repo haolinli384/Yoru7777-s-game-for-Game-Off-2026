@@ -1,0 +1,33 @@
+[gd_scene format=3 uid="uid://c5oi1v7ay7vui"]
+
+[ext_resource type="Script" uid="uid://vkcjgflpaaib" path="res://switch.gd" id="1_8307x"]
+[ext_resource type="Texture2D" uid="uid://b8w18jjqv8x7k" path="res://art/white_16x16.png" id="2_ds62l"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_rlq62"]
+size = Vector2(16, 16)
+
+[node name="switch" type="Area2D" unique_id=817715727]
+script = ExtResource("1_8307x")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1527533411]
+shape = SubResource("RectangleShape2D_rlq62")
+
+[node name="White16x16" type="Sprite2D" parent="." unique_id=50409571]
+self_modulate = Color(0.29954743, 0.29954746, 0.29954734, 1)
+texture = ExtResource("2_ds62l")
+
+[node name="middle" type="Sprite2D" parent="." unique_id=1532517999]
+rotation = 0.7853982
+scale = Vector2(0.6, 0.6)
+texture = ExtResource("2_ds62l")
+
+[node name="Button" type="Button" parent="." unique_id=1989521381]
+self_modulate = Color(1, 1, 1, 0)
+offset_left = -8.0
+offset_top = -8.0
+offset_right = 8.0
+offset_bottom = 8.0
+focus_mode = 0
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="pressed" from="Button" to="." method="_on_button_pressed"]
